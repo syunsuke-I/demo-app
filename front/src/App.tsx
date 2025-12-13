@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import {
   SignedIn,
   SignedOut,
@@ -5,15 +6,46 @@ import {
   UserButton,
 } from "@clerk/clerk-react";
 
+function HelloWorld() {
+  const [message, setMessage] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch("http://localhost:3000/")
+      .then((res) => res.json())
+      .then((data) => {
+        setMessage(data.message);
+        setLoading(false);
+      })
+      .catch((err) => {
+        setError(err.message);
+        setLoading(false);
+      });
+  }, []);
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error}</p>;
+
+  return <p>{message}</p>;
+}
+
 export default function App() {
   return (
-    <header>
-      <SignedOut>
-        <SignInButton />
-      </SignedOut>
-      <SignedIn>
-        <UserButton />
-      </SignedIn>
-    </header>
+    <div>
+      <header>
+        <SignedOut>
+          <SignInButton />
+        </SignedOut>
+        <SignedIn>
+          <UserButton />
+        </SignedIn>
+      </header>
+      <main>
+        <SignedIn>
+          <HelloWorld />
+        </SignedIn>
+      </main>
+    </div>
   );
 }
