@@ -13,10 +13,13 @@
   "license": "ISC",
   "dependencies": {
     "@hono/node-server": "^1.19.7",
+    "dotenv": "^17.2.3",
     "hono": "^4.10.8"
   },
   "devDependencies": {
+    "@prisma/client": "^6.19.1",
     "@types/node": "^25.0.1",
+    "prisma": "^6.19.1",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3"
   }

@@ -1,6 +1,7 @@
 import { serve } from '@hono/node-server'
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
+import { prisma } from './lib/prisma'
 
 const app = new Hono()
 
@@ -11,6 +12,15 @@ app.use('*', cors({
 
 app.get('/', (c) => {
   return c.json({ message: 'Hello World!' })
+})
+
+app.get('/health', async (c) => {
+  try {
+    await prisma.$queryRaw`SELECT 1`
+    return c.json({ status: 'ok', database: 'connected' })
+  } catch (error) {
+    return c.json({ status: 'error', database: 'disconnected' }, 500)
+  }
 })
 
 const port = Number(process.env.PORT) || 3000
