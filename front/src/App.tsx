@@ -1,40 +1,12 @@
-import { useQuery } from "@tanstack/react-query";
+import { Routes, Route } from "react-router-dom";
 import {
   SignedIn,
   SignedOut,
   SignInButton,
   UserButton,
 } from "@clerk/clerk-react";
-import { getHello } from "./api/hello";
-
-function HelloWorld() {
-  const { data, isPending, error } = useQuery({
-    queryKey: ["hello"],
-    queryFn: getHello,
-  });
-
-  if (isPending) {
-    return (
-      <div className="flex items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-indigo-500 border-t-transparent" />
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="rounded-lg bg-red-50 p-4 text-red-600">
-        Error: {error.message}
-      </div>
-    );
-  }
-
-  return (
-    <div className="rounded-xl bg-white p-8 shadow-lg">
-      <p className="text-2xl font-semibold text-gray-800">{data.message}</p>
-    </div>
-  );
-}
+import Home from "./pages/Home";
+import DbStatus from "./pages/DbStatus";
 
 export default function App() {
   return (
@@ -52,21 +24,10 @@ export default function App() {
           <UserButton />
         </SignedIn>
       </header>
-      <main className="flex flex-col items-center justify-center px-6 py-16">
-        <SignedOut>
-          <div className="text-center">
-            <h2 className="text-4xl font-bold text-gray-800">
-              Welcome to demo app
-            </h2>
-            <p className="mt-4 text-lg text-gray-600">
-              Your simple flash card app
-            </p>
-          </div>
-        </SignedOut>
-        <SignedIn>
-          <HelloWorld />
-        </SignedIn>
-      </main>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/db-status" element={<DbStatus />} />
+      </Routes>
     </div>
   );
 }
